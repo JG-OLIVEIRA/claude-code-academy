@@ -10,7 +10,9 @@ import { supabasePublicEnv } from "./env";
  */
 export function createSupabaseAdminClient() {
   const env = supabasePublicEnv();
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  // Newer "secret" key (sb_secret_…) or the legacy service_role key.
+  const serviceKey =
+    process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!env || !serviceKey) {
     throw new Error("Supabase service role is not configured");
   }

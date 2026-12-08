@@ -2,6 +2,7 @@ import "server-only";
 
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { connection } from "next/server";
 import { supabasePublicEnv } from "./env";
 
 /**
@@ -11,6 +12,9 @@ import { supabasePublicEnv } from "./env";
 export async function createSupabaseServerClient() {
   const env = supabasePublicEnv();
   if (!env) return null;
+  // Every Supabase read is per-request: keep it out of (runtime) prerenders,
+  // where in-flight fetches are aborted when the prerender completes.
+  await connection();
   const cookieStore = await cookies();
   return createServerClient(env.url, env.anonKey, {
     cookies: {

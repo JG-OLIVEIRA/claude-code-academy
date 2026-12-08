@@ -4,7 +4,12 @@
  */
 export function supabasePublicEnv(): { url: string; anonKey: string } | null {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  // Supabase's newer "publishable" key (sb_publishable_…) replaces the legacy
+  // anon key; both work the same here. Keep the literal process.env reads so
+  // Next.js can inline NEXT_PUBLIC_* values into the client bundle.
+  const anonKey =
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ??
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   return url && anonKey ? { url, anonKey } : null;
 }
 
