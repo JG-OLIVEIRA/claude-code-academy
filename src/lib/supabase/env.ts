@@ -17,9 +17,29 @@ export function isSupabaseConfigured(): boolean {
   return supabasePublicEnv() !== null;
 }
 
+/**
+ * Absolute base URL of the site (no trailing slash). Tolerates a value set
+ * without a scheme (e.g. "app.vercel.app" → "https://app.vercel.app"). Falls
+ * back to Vercel's production/deployment host, then to localhost.
+ */
 export function siteUrl(): string {
-  return (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(
-    /\/$/,
-    "",
+  return normalizeSiteUrl(
+    process.env.NEXT_PUBLIC_SITE_URL ||
+      process.env.VERCEL_PROJECT_PRODUCTION_URL ||
+      process.env.VERCEL_URL,
   );
+}
+
+export function normalizeSiteUrl(value: string | undefined): string {
+  const raw = value?.trim();
+  if (!raw) return "http://localhost:3000";
+  const isLocal = /^(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/.test(raw);
+  const withScheme = /^https?:\/\//i.test(raw)
+    ? raw
+    : `${isLocal ? "http" : "https"}://${raw}`;
+  try {
+    return new URL(withScheme).origin;
+  } catch {
+    return "http://localhost:3000";
+  }
 }
