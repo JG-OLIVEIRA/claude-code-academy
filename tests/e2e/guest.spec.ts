@@ -5,10 +5,9 @@ test("convidado completa a trilha 1 e desbloqueia a trilha 2", async ({
   page,
 }) => {
   await page.goto("/trilhas");
-  await expect(page.getByTestId("track-intermediario")).toHaveAttribute(
-    "data-state",
-    "locked",
-  );
+  await expect(
+    page.locator("#conteudo").getByTestId("track-intermediario"),
+  ).toHaveAttribute("data-state", "locked");
 
   await page.goto("/quiz/iniciante");
   await page.getByRole("button", { name: "Começar rodada" }).click();
@@ -22,14 +21,12 @@ test("convidado completa a trilha 1 e desbloqueia a trilha 2", async ({
   ).toBeVisible();
 
   await page.goto("/trilhas");
-  await expect(page.getByTestId("track-intermediario")).toHaveAttribute(
-    "data-state",
-    "unlocked",
-  );
-  await expect(page.getByTestId("track-avancado")).toHaveAttribute(
-    "data-state",
-    "locked",
-  );
+  await expect(
+    page.locator("#conteudo").getByTestId("track-intermediario"),
+  ).toHaveAttribute("data-state", "unlocked");
+  await expect(
+    page.locator("#conteudo").getByTestId("track-avancado"),
+  ).toHaveAttribute("data-state", "locked");
 });
 
 test("nota abaixo de 7 não desbloqueia a próxima trilha", async ({ page }) => {
@@ -82,6 +79,8 @@ test("a resposta não chega ao cliente antes da escolha", async ({ page }) => {
 test("rodada completa só pelo teclado", async ({ page }) => {
   await page.goto("/quiz/iniciante");
   const start = page.getByRole("button", { name: "Começar rodada" });
+  // The button is disabled until the session check streams in.
+  await expect(start).toBeEnabled();
   await start.focus();
   await page.keyboard.press("Enter");
 

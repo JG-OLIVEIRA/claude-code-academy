@@ -1,22 +1,22 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { supabasePublicEnv } from "@/lib/supabase/env";
 
 const PROTECTED_PREFIXES = ["/revisao", "/historico", "/perfil"];
 
 /** Refreshes the Supabase session cookie and redirects guests away from logged-in pages. */
 export async function proxy(request: NextRequest) {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const env = supabasePublicEnv();
   const isProtected = PROTECTED_PREFIXES.some((p) =>
     request.nextUrl.pathname.startsWith(p),
   );
 
-  if (!url || !anonKey) {
+  if (!env) {
     return isProtected ? redirectToLogin(request) : NextResponse.next();
   }
 
   let response = NextResponse.next({ request });
-  const supabase = createServerClient(url, anonKey, {
+  const supabase = createServerClient(env.url, env.anonKey, {
     cookies: {
       getAll: () => request.cookies.getAll(),
       setAll(cookiesToSet, headers) {

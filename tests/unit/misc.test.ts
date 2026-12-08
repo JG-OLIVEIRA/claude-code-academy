@@ -36,3 +36,21 @@ describe("rateLimit", () => {
     expect(rateLimit(key, 2, 1000, 1001)).toBe(true);
   });
 });
+
+describe("normalizeSiteUrl", () => {
+  it("adds a scheme and strips paths/trailing slashes", async () => {
+    const { normalizeSiteUrl } = await import("@/lib/supabase/env");
+    expect(normalizeSiteUrl("claude-code-academy.vercel.app")).toBe(
+      "https://claude-code-academy.vercel.app",
+    );
+    expect(normalizeSiteUrl("https://example.com/")).toBe(
+      "https://example.com",
+    );
+    expect(normalizeSiteUrl("localhost:3000")).toBe("http://localhost:3000");
+    expect(normalizeSiteUrl(" http://localhost:3000/ ")).toBe(
+      "http://localhost:3000",
+    );
+    expect(normalizeSiteUrl(undefined)).toBe("http://localhost:3000");
+    expect(normalizeSiteUrl("")).toBe("http://localhost:3000");
+  });
+});
