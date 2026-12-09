@@ -8,8 +8,13 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  --font-display: var(--font-display);
+  --font-heading: var(--font-display);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-sheet: var(--sheet);
+  --color-graphite: var(--graphite);
+  --color-graphite-foreground: var(--graphite-foreground);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -50,78 +55,97 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/*
+ * Cartão-resposta identity.
+ * paper  #FFFFFF   the sheet
+ * ink    #13695A   drop-out ink: structure, primary actions, correct marks
+ * sheet  #E8F3EE   ink tint for printed areas
+ * graphite #22282B pencil: text and marked bubbles
+ * red pen  #C42B21 wrong marks
+ * Dark mode is a lousa (chalkboard) green, with chalk text.
+ */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.457 0.24 277);
-  --primary-foreground: oklch(0.985 0 0);
-  --success: oklch(0.527 0.137 150);
-  --success-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.585 0.233 277);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --background: #ffffff;
+  --foreground: #22282b;
+  --card: #ffffff;
+  --card-foreground: #22282b;
+  --popover: #ffffff;
+  --popover-foreground: #22282b;
+  --primary: #13695a;
+  --primary-foreground: #ffffff;
+  --success: #13695a;
+  --success-foreground: #ffffff;
+  --secondary: #e8f3ee;
+  --secondary-foreground: #0f4f44;
+  --muted: #e8f3ee;
+  --muted-foreground: #4f5d59;
+  --accent: #e8f3ee;
+  --accent-foreground: #0f4f44;
+  --destructive: #c42b21;
+  --border: #b7d6cb;
+  --input: #5a8f80;
+  --ring: #13695a;
+  --ink: #13695a;
+  --ink-soft: #b7d6cb;
+  --sheet: #e8f3ee;
+  --graphite: #22282b;
+  --graphite-foreground: #ffffff;
+  --chart-1: #b7d6cb;
+  --chart-2: #6fa797;
+  --chart-3: #13695a;
+  --chart-4: #0f4f44;
+  --chart-5: #22282b;
+  --radius: 0.375rem;
+  --sidebar: #e8f3ee;
+  --sidebar-foreground: #22282b;
+  --sidebar-primary: #13695a;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e8f3ee;
+  --sidebar-accent-foreground: #0f4f44;
+  --sidebar-border: #b7d6cb;
+  --sidebar-ring: #13695a;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.785 0.115 274);
-    --primary-foreground: oklch(0.205 0 0);
-    --success: oklch(0.792 0.17 152);
-    --success-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+    --background: #1b3b33;
+    --foreground: #eef3ee;
+    --card: #21463d;
+    --card-foreground: #eef3ee;
+    --popover: #21463d;
+    --popover-foreground: #eef3ee;
+    --primary: #9bdcc9;
+    --primary-foreground: #12342c;
+    --success: #9bdcc9;
+    --success-foreground: #12342c;
+    --secondary: #24493f;
+    --secondary-foreground: #eef3ee;
+    --muted: #24493f;
+    --muted-foreground: #bccfc8;
+    --accent: #24493f;
+    --accent-foreground: #eef3ee;
+    --destructive: #ffa196;
+    --border: rgb(238 243 238 / 22%);
+    --input: rgb(238 243 238 / 55%);
+    --ring: #9bdcc9;
+    --ink: #9bdcc9;
+    --ink-soft: rgb(155 220 201 / 40%);
+    --sheet: #21463d;
+    --graphite: #eef3ee;
+    --graphite-foreground: #12342c;
+    --chart-1: #3d6a5e;
+    --chart-2: #5f9384;
+    --chart-3: #9bdcc9;
+    --chart-4: #c9ede2;
+    --chart-5: #eef3ee;
+    --sidebar: #21463d;
+    --sidebar-foreground: #eef3ee;
+    --sidebar-primary: #9bdcc9;
+    --sidebar-primary-foreground: #12342c;
+    --sidebar-accent: #24493f;
+    --sidebar-accent-foreground: #eef3ee;
+    --sidebar-border: rgb(238 243 238 / 22%);
+    --sidebar-ring: #9bdcc9;
   }
 }
 
@@ -138,5 +162,85 @@
   }
   html {
     @apply font-sans;
+  }
+  body {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-variation-settings: "wdth" 112;
+    line-height: 1.15;
+  }
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  /* Wide, heavy Archivo for the few places where type is the image. */
+  .type-wide {
+    font-family: var(--font-display);
+    font-variation-settings: "wdth" 125;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .type-narrow {
+    font-family: var(--font-display);
+    font-variation-settings: "wdth" 80;
+  }
+}
+
+/* An answer-sheet oval. data-mark: blank | pencil | right | wrong */
+.bubble {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.1em;
+  height: 1.35em;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 80;
+  font-weight: 600;
+  font-size: 0.8em;
+  line-height: 1;
+}
+.bubble[data-mark="pencil"] {
+  background: var(--graphite);
+  border-color: var(--graphite);
+  color: var(--graphite-foreground);
+}
+.bubble[data-mark="right"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--background);
+}
+.bubble[data-mark="wrong"] {
+  background: var(--destructive);
+  border-color: var(--destructive);
+  color: var(--background);
+}
+
+/* Home sample sheet: bubbles get marked one by one, once. */
+@keyframes pencil-in {
+  from {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+}
+.sample-sheet .bubble[data-mark="pencil"] {
+  animation: pencil-in 0.25s ease-out both;
+  animation-delay: calc(0.35s + var(--i, 0) * 0.14s);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sample-sheet .bubble[data-mark="pencil"] {
+    animation: none;
   }
 }
