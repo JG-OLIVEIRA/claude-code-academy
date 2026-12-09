@@ -211,6 +211,7 @@
     "answer": true,
     "explanation": "O sandbox reduz pedidos de permissão e limita o estrago se um comando malicioso for executado.",
     "sourceUrl": "https://code.claude.com/docs/en/sandboxing",
+    "conceptSlug": "sandbox",
     "verifiedAt": "2026-12-08",
     "active": true
   },

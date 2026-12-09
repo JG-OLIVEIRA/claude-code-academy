@@ -211,6 +211,7 @@
     "answer": true,
     "explanation": "Ele executa os mesmos comandos que você usaria, sujeito às suas permissões.",
     "sourceUrl": "https://code.claude.com/docs/en/common-workflows",
+    "conceptSlug": "casos-de-uso",
     "verifiedAt": "2026-12-08",
     "active": true
   },
@@ -222,6 +223,7 @@
     "answer": false,
     "explanation": "Instruções específicas, com contexto e critérios de sucesso, reduzem correções e retrabalho.",
     "sourceUrl": "https://code.claude.com/docs/en/best-practices",
+    "conceptSlug": "boas-praticas",
     "verifiedAt": "2026-12-08",
     "active": true
   },

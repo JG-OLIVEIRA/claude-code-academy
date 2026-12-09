@@ -223,6 +223,7 @@
     "answer": true,
     "explanation": "Quando Claude Code cria o arquivo, ele o mantém fora do git. O .claude/settings.json é o compartilhado com o time.",
     "sourceUrl": "https://code.claude.com/docs/en/settings",
+    "conceptSlug": "settings",
     "verifiedAt": "2026-12-08",
     "active": true
   },
@@ -234,6 +235,7 @@
     "answer": false,
     "explanation": "Configurações gerenciadas (managed) têm a maior precedência: nada nos arquivos do usuário sobrescreve uma chave gerenciada.",
     "sourceUrl": "https://code.claude.com/docs/en/settings",
+    "conceptSlug": "settings",
     "verifiedAt": "2026-12-08",
     "active": true
   }
