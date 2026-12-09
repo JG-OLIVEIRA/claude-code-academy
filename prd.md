@@ -100,6 +100,10 @@ Esta seção é a **base de conhecimento** do produto. Ela orienta (a) a escrita
 | **Ferramentas (tools)** | Ações que o agente pode executar: ler/editar/criar arquivos, buscar no código, rodar comandos shell, buscar na web, chamar servidores MCP. |
 | **Harness** | O programa em volta do modelo (o próprio Claude Code) que executa as ferramentas, aplica permissões, roda hooks e gerencia o contexto. |
 | **Permissões e modos** | Claude Code pede aprovação antes de ações sensíveis (editar arquivos, rodar comandos). Modos como *plan mode* (só analisa e planeja), *accept edits* e regras de allow/deny em `settings.json` ajustam esse comportamento. |
+| **Onde o Claude Code roda** | No terminal (CLI), em IDEs como VS Code e JetBrains, no app desktop e na web, onde as tarefas rodam em ambientes na nuvem. |
+| **Planos e custos** | Uso com assinatura do Claude (ex.: Pro, Max) ou cobrança por uso via Claude Console. Na cobrança por uso, o custo acompanha os tokens processados. |
+| **Casos de uso** | Todo o ciclo de desenvolvimento, nas linguagens do projeto: entender código existente, corrigir bugs, escrever testes, criar commits e pull requests. |
+| **Boas práticas e revisão humana** | Pedidos específicos com critério de sucesso, uma forma de verificação (ex.: testes) e revisão humana do resultado, porque modelos podem errar. |
 | **Plan mode** | Modo em que Claude investiga e propõe um plano **sem modificar arquivos**, até o usuário aprovar. |
 | **CLAUDE.md / memória** | Arquivo(s) de instruções persistentes (convenções, comandos de build/test, arquitetura) carregados automaticamente no início da sessão. Existem níveis: usuário, projeto e local. |
 | **Slash commands** | Comandos iniciados por `/` (ex.: `/clear`, `/compact`, `/init`) que acionam funções do Claude Code ou atalhos personalizados. |
@@ -109,11 +113,15 @@ Esta seção é a **base de conhecimento** do produto. Ela orienta (a) a escrita
 | **Skills** | Pacotes de instruções (um `SKILL.md` e arquivos de apoio) que Claude carrega **sob demanda** quando a tarefa pede — só nome e descrição ficam no contexto até serem usadas. |
 | **Hooks** | Comandos shell que o harness executa **de forma determinística** em eventos do ciclo de vida (ex.: antes/depois de uma ferramenta, ao terminar). Diferente de instruções no prompt, não dependem do modelo "lembrar". |
 | **Plugins** | Forma de empacotar e distribuir slash commands, skills, subagentes, hooks e servidores MCP juntos. |
+| **`settings.json` e escopos** | Configurações em níveis: usuário (`~/.claude/settings.json`), projeto (`.claude/settings.json`, no git), local (`.claude/settings.local.json`, fora do git) e gerenciado pela organização, que tem a maior precedência. |
 | **Modo headless (`claude -p`)** | Execução não interativa: recebe um prompt, executa e imprime o resultado. Base para scripts e CI. |
 | **Claude Agent SDK** | SDK para construir agentes próprios sobre a mesma base do Claude Code (loop de agente, ferramentas, gestão de contexto). |
 | **Git worktrees** | Cópias de trabalho independentes do mesmo repositório, permitindo várias sessões em paralelo sem conflito de arquivos. |
 | **Prompt caching** | Reaproveitamento de prefixos de prompt já processados, reduzindo custo e latência. |
 | **Prompt injection** | Ataque em que conteúdo lido (página web, arquivo, issue) contém instruções maliciosas. Conteúdo externo deve ser tratado como **dado, não comando**. |
+| **Sandbox** | Isolamento do sistema de arquivos e da rede para os comandos Bash, que limita o estrago de um comando malicioso e reduz pedidos de permissão. |
+
+> O texto completo de cada conceito (explicação, o que saber, erros comuns e links da documentação) fica em `src/lib/content/concepts.ts`. Toda pergunta ativa aponta para um conceito por `conceptSlug`, e o conceito lista as trilhas em que é cobrado; `tests/unit/concepts.test.ts` garante essa cobertura.
 
 ### 2.2 Trilhas (níveis) e cobertura de temas
 

@@ -7,6 +7,7 @@
     "answer": false,
     "explanation": "Ele roda no terminal (CLI), mas também no app desktop, na web e em IDEs como VS Code e JetBrains.",
     "sourceUrl": "https://code.claude.com/docs/en/platforms",
+    "conceptSlug": "onde-roda",
     "verifiedAt": "2026-12-08",
     "active": true
   },
@@ -54,6 +55,7 @@
     "answer": true,
     "explanation": "Há integrações oficiais para VS Code e IDEs JetBrains, com o agente trabalhando ao lado do seu editor.",
     "sourceUrl": "https://code.claude.com/docs/en/vs-code",
+    "conceptSlug": "onde-roda",
     "verifiedAt": "2026-12-08",
     "active": true
   },
@@ -65,6 +67,7 @@
     "answer": true,
     "explanation": "Claude Code na web executa as tarefas em ambientes na nuvem; você acompanha e revisa o trabalho pelo navegador.",
     "sourceUrl": "https://code.claude.com/docs/en/claude-code-on-the-web",
+    "conceptSlug": "onde-roda",
     "verifiedAt": "2026-12-08",
     "active": true
   },
@@ -124,6 +127,7 @@
     "answer": true,
     "explanation": "Pessoas e empresas escolhem entre planos de assinatura e cobrança por uso da API, conforme a necessidade.",
     "sourceUrl": "https://code.claude.com/docs/en/authentication",
+    "conceptSlug": "planos-e-custo",
     "verifiedAt": "2026-12-08",
     "active": true
   },
@@ -135,6 +139,7 @@
     "answer": false,
     "explanation": "Explorar e explicar uma base de código desconhecida é um dos usos mais comuns, ótimo para integrar pessoas novas.",
     "sourceUrl": "https://code.claude.com/docs/en/common-workflows",
+    "conceptSlug": "casos-de-uso",
     "verifiedAt": "2026-12-08",
     "active": true
   },
@@ -194,6 +199,7 @@
     "answer": false,
     "explanation": "Modelos podem errar. Revisar mudanças e dar formas de verificação, como testes, continua essencial.",
     "sourceUrl": "https://code.claude.com/docs/en/best-practices",
+    "conceptSlug": "boas-praticas",
     "verifiedAt": "2026-12-08",
     "active": true
   },
@@ -205,6 +211,7 @@
     "answer": false,
     "explanation": "Ele trabalha com as linguagens e ferramentas que seu projeto já usa, lendo o código e rodando os comandos do projeto.",
     "sourceUrl": "https://code.claude.com/docs/en/overview",
+    "conceptSlug": "casos-de-uso",
     "verifiedAt": "2026-12-08",
     "active": true
   },
