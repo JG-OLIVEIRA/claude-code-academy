@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Check, Loader2, Lock, X } from "lucide-react";
+import { ArrowRight, Loader2, Lock } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, useTransition } from "react";
@@ -32,7 +32,8 @@ type Round = {
   questions: PublicQuestion[];
   index: number;
   feedback: AnswerFeedback | null;
-  correctCount: number;
+  /** Per question: whether it was answered correctly; null until answered. */
+  results: (boolean | null)[];
 };
 
 const ERROR_MESSAGES: Record<QuizError, string> = {
@@ -77,7 +78,7 @@ export function QuizRunner({ track, isLoggedIn }: Props) {
         questions: res.questions,
         index: 0,
         feedback: null,
-        correctCount: 0,
+        results: res.questions.map(() => null),
       });
     });
   };
@@ -102,7 +103,9 @@ export function QuizRunner({ track, isLoggedIn }: Props) {
           ...round,
           ref: res.ref,
           feedback: res.feedback,
-          correctCount: round.correctCount + (res.feedback.correct ? 1 : 0),
+          results: round.results.map((r, i) =>
+            i === round.index ? res.feedback.correct : r,
+          ),
         });
       });
     },
@@ -200,23 +203,39 @@ export function QuizRunner({ track, isLoggedIn }: Props) {
     return (
       <section className="space-y-6" aria-labelledby="quiz-title">
         <header className="space-y-2">
-          <p className="text-sm font-medium text-primary">
+          <p className="flex items-center gap-2 text-[0.95rem] text-muted-foreground">
+            <span className="bubble text-base" data-mark="pencil" aria-hidden>
+              {track.order}
+            </span>
             Trilha {track.order} de 4
           </p>
-          <h1 id="quiz-title" className="text-2xl font-bold tracking-tight">
-            {track.title}: {track.tagline}
+          <h1
+            id="quiz-title"
+            className="type-wide text-4xl text-balance sm:text-5xl"
+          >
+            {track.title}
           </h1>
-          <p className="text-muted-foreground">
+          <p className="text-xl">{track.tagline}</p>
+          <p className="max-w-[60ch] text-muted-foreground">
             10 afirmações sorteadas. Responda Verdadeiro ou Falso; a resposta é
             definitiva após o clique. Use as teclas{" "}
-            <kbd className="rounded border px-1">V</kbd> e{" "}
-            <kbd className="rounded border px-1">F</kbd> (ou ← e →) e{" "}
-            <kbd className="rounded border px-1">Enter</kbd> para avançar.
+            <kbd className="rounded-sm border border-ink px-1.5 text-foreground">
+              V
+            </kbd>{" "}
+            e{" "}
+            <kbd className="rounded-sm border border-ink px-1.5 text-foreground">
+              F
+            </kbd>{" "}
+            (ou ← e →) e{" "}
+            <kbd className="rounded-sm border border-ink px-1.5 text-foreground">
+              Enter
+            </kbd>{" "}
+            para avançar.
           </p>
         </header>
         {guestLocked ? (
           <div
-            className="flex items-start gap-3 rounded-xl border p-4"
+            className="flex items-start gap-3 rounded-sm border-2 border-ink bg-sheet p-4"
             role="status"
           >
             <Lock className="mt-0.5 size-5 shrink-0" aria-hidden />
@@ -270,7 +289,7 @@ export function QuizRunner({ track, isLoggedIn }: Props) {
     <section className="space-y-6" aria-labelledby="statement">
       <QuizProgress
         current={round.index + 1}
-        total={round.questions.length}
+        results={round.results}
         trackTitle={track.title}
       />
 
@@ -278,7 +297,7 @@ export function QuizRunner({ track, isLoggedIn }: Props) {
         id="statement"
         ref={questionRef}
         tabIndex={-1}
-        className="min-h-24 text-xl leading-relaxed font-semibold text-balance outline-none sm:text-2xl"
+        className="min-h-28 font-sans text-2xl leading-snug font-semibold text-pretty outline-none [font-variation-settings:normal] sm:text-[1.75rem]"
         data-testid="statement"
         data-question-id={question.id}
       >
@@ -286,14 +305,14 @@ export function QuizRunner({ track, isLoggedIn }: Props) {
       </h1>
 
       <div
-        className="grid grid-cols-2 gap-3"
+        className="grid gap-3 sm:grid-cols-2"
         role="group"
         aria-label="Sua resposta"
       >
         <AnswerButton
           label="Verdadeiro"
-          shortcut="V"
-          icon={<Check aria-hidden />}
+          letter="V"
+          keys="V ArrowLeft"
           disabled={round.feedback !== null || pending}
           chosen={
             round.feedback
@@ -304,8 +323,8 @@ export function QuizRunner({ track, isLoggedIn }: Props) {
         />
         <AnswerButton
           label="Falso"
-          shortcut="F"
-          icon={<X aria-hidden />}
+          letter="F"
+          keys="F ArrowRight"
           disabled={round.feedback !== null || pending}
           chosen={
             round.feedback
@@ -345,15 +364,16 @@ export function QuizRunner({ track, isLoggedIn }: Props) {
 
 function AnswerButton({
   label,
-  shortcut,
-  icon,
+  letter,
+  keys,
   disabled,
   chosen,
   onClick,
 }: {
   label: string;
-  shortcut: string;
-  icon: React.ReactNode;
+  letter: string;
+  /** aria-keyshortcuts value. */
+  keys: string;
   disabled: boolean;
   /** Whether this was the user's choice (known only after feedback). */
   chosen: boolean | undefined;
@@ -365,13 +385,25 @@ function AnswerButton({
       onClick={onClick}
       disabled={disabled}
       aria-pressed={chosen}
-      className="h-16 text-lg font-semibold aria-pressed:border-primary aria-pressed:bg-primary/10 aria-pressed:opacity-100 sm:h-20"
+      aria-keyshortcuts={keys}
+      className="h-20 justify-start gap-4 rounded-md border-2 border-ink bg-background px-4 text-xl font-semibold text-foreground hover:border-graphite hover:bg-sheet aria-pressed:border-graphite aria-pressed:opacity-100 sm:h-24 sm:px-6 dark:border-ink dark:bg-background"
     >
-      {icon}
-      {label}
-      <kbd className="ml-1 hidden rounded border px-1 text-xs font-normal text-muted-foreground sm:inline">
-        {shortcut}
-      </kbd>
+      <span
+        className="bubble text-2xl font-bold"
+        data-mark={chosen ? "pencil" : undefined}
+        aria-hidden
+      >
+        {letter}
+      </span>
+      <span className="type-wide text-lg sm:text-xl">{label}</span>
+      {chosen && (
+        <span
+          className="ml-auto text-sm font-normal text-muted-foreground"
+          aria-hidden
+        >
+          sua marcação
+        </span>
+      )}
     </Button>
   );
 }

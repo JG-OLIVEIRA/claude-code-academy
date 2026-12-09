@@ -47,24 +47,29 @@ export function ResultSummary({
 
   return (
     <div className="space-y-8">
-      <header className="space-y-3 text-center">
-        <p className="text-sm text-muted-foreground">
-          Trilha {trackInfo.title}
-        </p>
-        <h1 className="text-2xl font-bold tracking-tight">{band.label}</h1>
-        <p className="text-6xl font-bold tabular-nums" data-testid="score">
+      <header className="flex flex-wrap items-end justify-between gap-6 border-b-2 border-ink pb-6">
+        <div className="space-y-2">
+          <p className="text-muted-foreground">Trilha {trackInfo.title}</p>
+          <h1 className="type-wide text-4xl text-balance sm:text-5xl">
+            {band.label}
+          </h1>
+          <p className="text-muted-foreground">
+            Tempo: {formatDuration(durationSeconds)}
+          </p>
+        </div>
+        <p
+          className="type-wide text-7xl leading-none tabular-nums sm:text-8xl"
+          data-testid="score"
+        >
           {score}
-          <span className="text-2xl text-muted-foreground">/10</span>
-        </p>
-        <p className="text-sm text-muted-foreground">
-          Tempo: {formatDuration(durationSeconds)}
+          <span className="text-3xl text-muted-foreground">/10</span>
         </p>
       </header>
 
       {next && (
         <p
           role="status"
-          className="flex items-center justify-center gap-2 rounded-xl border-2 border-success bg-success/10 p-4 text-center font-medium"
+          className="flex items-center gap-3 rounded-sm border-l-[6px] border-success bg-sheet p-4 font-semibold"
           data-testid="unlocked"
         >
           <PartyPopper className="size-5 shrink-0" aria-hidden />
@@ -73,7 +78,7 @@ export function ResultSummary({
       )}
 
       {isGuest && (
-        <div className="space-y-3 rounded-xl border p-4">
+        <div className="space-y-3 rounded-sm border-2 border-ink p-5">
           <p className="font-medium">
             Crie sua conta para salvar progresso e entrar no ranking.
           </p>
@@ -93,10 +98,7 @@ export function ResultSummary({
         </div>
       )}
 
-      <nav
-        aria-label="Próximos passos"
-        className="flex flex-wrap justify-center gap-3"
-      >
+      <nav aria-label="Próximos passos" className="flex flex-wrap gap-3">
         {!isGuest && wrong.length > 0 && (
           <Link
             href="/revisao"
@@ -136,19 +138,17 @@ export function ResultSummary({
 
       {wrong.length > 0 ? (
         <section aria-labelledby="erros" className="space-y-4">
-          <h2 id="erros" className="text-lg font-semibold">
+          <h2 id="erros" className="text-2xl font-bold">
             O que você errou ({wrong.length})
           </h2>
-          <ul className="space-y-3">
+          <ul className="divide-y divide-border border-y border-border">
             {wrong.map((w) => (
               <WrongItem key={w.questionId} item={w} />
             ))}
           </ul>
         </section>
       ) : (
-        <p className="text-center text-muted-foreground">
-          Nenhum erro nesta rodada. 🎯
-        </p>
+        <p className="text-muted-foreground">Nenhum erro nesta rodada.</p>
       )}
     </div>
   );
@@ -159,20 +159,25 @@ export function WrongItem({ item }: { item: Wrong }) {
     ? CONCEPTS.find((c) => c.slug === item.conceptSlug)
     : undefined;
   return (
-    <li className="space-y-2 rounded-xl border p-4">
-      <p className="font-medium">{item.statement}</p>
-      <p className="text-sm">
-        Você respondeu{" "}
-        <strong>{item.userAnswer ? "Verdadeiro" : "Falso"}</strong> — a
-        afirmação é <strong>{item.answer ? "verdadeira" : "falsa"}</strong>.
+    <li className="space-y-2 py-5">
+      <p className="text-lg font-semibold">{item.statement}</p>
+      <p className="flex flex-wrap items-center gap-x-2">
+        <span className="bubble" data-mark="wrong" aria-hidden>
+          {item.userAnswer ? "V" : "F"}
+        </span>
+        <span>
+          Você respondeu{" "}
+          <strong>{item.userAnswer ? "Verdadeiro" : "Falso"}</strong>; a
+          afirmação é <strong>{item.answer ? "verdadeira" : "falsa"}</strong>.
+        </span>
       </p>
-      <p className="text-sm text-muted-foreground">{item.explanation}</p>
-      <div className="flex flex-wrap gap-x-4 text-sm">
+      <p className="text-muted-foreground">{item.explanation}</p>
+      <div className="flex flex-wrap gap-x-5 text-[0.95rem]">
         <a
           href={item.sourceUrl}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-1 text-primary hover:underline"
+          className="inline-flex items-center gap-1.5 font-medium text-primary underline underline-offset-4"
         >
           <ExternalLink className="size-4" aria-hidden /> Fonte oficial
           <span className="sr-only"> (abre em nova aba)</span>
@@ -180,7 +185,7 @@ export function WrongItem({ item }: { item: Wrong }) {
         {concept && (
           <Link
             href={conceptHref(concept.slug)}
-            className="inline-flex items-center gap-1 text-primary hover:underline"
+            className="inline-flex items-center gap-1.5 font-medium text-primary underline underline-offset-4"
           >
             <BookOpen className="size-4" aria-hidden /> {concept.term}
           </Link>

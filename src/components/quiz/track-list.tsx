@@ -30,7 +30,10 @@ export function TrackList({ progress, pending = false }: Props) {
   );
 
   return (
-    <ul className="grid gap-4" aria-busy={loading}>
+    <ul
+      className="divide-y divide-border border-y-2 border-ink"
+      aria-busy={loading}
+    >
       {TRACKS.map((track) => {
         const isUnlocked = unlocked.has(track.slug);
         const best = source?.bestScores[track.slug];
@@ -39,54 +42,64 @@ export function TrackList({ progress, pending = false }: Props) {
         return (
           <li
             key={track.slug}
-            className="flex flex-col gap-3 rounded-xl border p-5 sm:flex-row sm:items-center"
+            className="flex gap-5 py-6"
             data-testid={`track-${track.slug}`}
             data-state={
               loading ? "loading" : isUnlocked ? "unlocked" : "locked"
             }
           >
-            <div className="flex-1 space-y-1">
-              <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-lg font-semibold">
-                  {track.order}. {track.title}
-                </h2>
-                {!loading && best !== undefined && (
-                  <Badge variant="secondary">
-                    <Trophy aria-hidden /> Melhor nota: {best}/10
-                  </Badge>
-                )}
+            <span
+              className="bubble mt-1 text-xl"
+              data-mark={!loading && best !== undefined ? "pencil" : undefined}
+              aria-hidden
+            >
+              {track.order}
+            </span>
+            <div className="flex flex-1 flex-col gap-4 sm:flex-row sm:items-center">
+              <div className="flex-1 space-y-1">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <h2 className="text-xl font-bold">
+                    <span className="sr-only">{track.order}. </span>
+                    {track.title}
+                  </h2>
+                  {!loading && best !== undefined && (
+                    <Badge variant="secondary">
+                      <Trophy aria-hidden /> Melhor nota: {best}/10
+                    </Badge>
+                  )}
+                </div>
+                <p>{track.tagline}</p>
+                <p className="text-[0.95rem] text-muted-foreground">
+                  {track.topics.join(", ")}.
+                </p>
               </div>
-              <p className="text-sm">{track.tagline}</p>
-              <p className="text-xs text-muted-foreground">
-                {track.topics.join(" · ")}
-              </p>
+              {loading ? (
+                <span
+                  className="h-11 w-32 animate-pulse rounded-md bg-muted"
+                  aria-hidden
+                />
+              ) : isUnlocked ? (
+                <Link
+                  href={`/quiz/${track.slug}`}
+                  className={buttonVariants({
+                    size: "lg",
+                    className: "h-11 px-4",
+                  })}
+                >
+                  {best !== undefined ? "Jogar de novo" : "Jogar"}
+                  <span className="sr-only"> a trilha {track.title}</span>
+                  <ArrowRight aria-hidden />
+                </Link>
+              ) : (
+                <p className="flex max-w-56 items-center gap-2 text-[0.95rem] text-muted-foreground">
+                  <Lock className="size-4" aria-hidden />
+                  <span>
+                    <span className="sr-only">Bloqueada. </span>
+                    Faça {UNLOCK_THRESHOLD}/10 em {previousTitle}
+                  </span>
+                </p>
+              )}
             </div>
-            {loading ? (
-              <span
-                className="h-11 w-32 animate-pulse rounded-lg bg-muted"
-                aria-hidden
-              />
-            ) : isUnlocked ? (
-              <Link
-                href={`/quiz/${track.slug}`}
-                className={buttonVariants({
-                  size: "lg",
-                  className: "h-11 px-4",
-                })}
-              >
-                {best !== undefined ? "Jogar de novo" : "Jogar"}
-                <span className="sr-only"> a trilha {track.title}</span>
-                <ArrowRight aria-hidden />
-              </Link>
-            ) : (
-              <p className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Lock className="size-4" aria-hidden />
-                <span>
-                  <span className="sr-only">Bloqueada. </span>
-                  Faça {UNLOCK_THRESHOLD}/10 em {previousTitle}
-                </span>
-              </p>
-            )}
           </li>
         );
       })}
